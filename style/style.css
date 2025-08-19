@@ -1,0 +1,193 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  line-height: 1.5;
+  font-size: 13px;
+}
+main{
+  height: 100vh;
+}
+.container {
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: hsl(217, 19%, 35%);
+}
+
+
+
+
+
+.shift {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 5px;
+  background-color: hsl(210, 46%, 95%);
+  position: relative;
+  justify-self: center;
+  border-radius: 5px;
+  margin: 30px 0;
+  overflow: hidden;
+  max-width: 730px;
+}
+.shift__img {
+  min-height: 100%;
+  min-width: 100%;
+}
+
+.shift__text {
+  padding: 1rem;
+  position: relative;
+}
+
+.shift__text p {
+  color: hsl(214, 17%, 51%);
+}
+
+.michail {
+  display: flex;
+  align-items: center;
+}
+
+.michail img {
+  width: 50px;
+  border-radius: 50%;
+}
+
+.michail__span{
+  margin-left: 1rem;
+}
+
+.shift__shere {
+  display: none;   
+  position: absolute;
+  background-color: hsl(217, 19%, 35%);
+  right: 2rem;
+  bottom: 3rem;
+  padding: 1rem 2rem;
+  border-radius: 5px;
+  width: 180px;
+  justify-content: space-between;
+}
+
+.shift__shere p{
+  color: white;
+}
+
+.shift__shere.active {
+  display: flex;
+}
+
+.shere{
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  cursor: pointer;
+}
+
+@media (max-width: 998px){
+  .shift{
+    grid-template-columns: 1fr
+  }
+  .michail{
+    margin: 3rem 0;
+  }
+ 
+}
+
+@media (max-width: 768px) {
+  .shift__shere{
+    width: 100%;
+    bottom: 0;
+    right: 0;
+    justify-content: space-evenly;
+  }
+
+
+  .shere{
+    bottom: 1.4rem;
+    z-index: 1;
+  }
+  
+}
